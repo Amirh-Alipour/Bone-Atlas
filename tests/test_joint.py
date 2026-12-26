@@ -1,0 +1,88 @@
+import csv
+import subprocess
+import sys
+
+import numpy as np
+import pytest
+
+from articulated import (
+    BONES,
+    CASES,
+    COUNTS,
+    ROOT,
+    apply,
+    markers,
+    simulate,
+    solve,
+    surface,
+)
+from study import summarize
+from transfer import stl
+
+
+@pytest.mark.parametrize("side", ["R", "L"])
+def test_layout(side):
+    for bone, n in zip(BONES, COUNTS):
+        v, t = surface(side, bone)
+        assert np.isfinite(v).all() and t.max() < len(v)
+        assert len(np.unique(markers(side, bone), axis=0)) == n
+        assert np.all(v[:, 0] < 0) if side == "R" else np.all(v[:, 0] > 0)
+
+
+def test_joint_truth():
+    _, _, truth = simulate("R", "bend55", 42)
+    assert np.allclose(truth["tibia"][0], truth["fibula"][0])
+    _, _, other = simulate("R", "offset30", 42)
+    assert not np.allclose(other["tibia"][0], other["fibula"][0])
+    assert np.linalg.det(other["femur"][0]) == pytest.approx(1)
+
+
+def test_study():
+    def read(name):
+        with (ROOT / f"results/joint_{name}.csv").open() as f:
+            return list(csv.DictReader(f))
+
+    rows = read("poses")
+    trials, stats = summarize(rows)
+    assert len(trials) == len(CASES) * 20 * 5
+    for name, data in [("trials", trials), ("summary", stats)]:
+        expected = read(name)
+        assert len(data) == len(expected)
+        for a, b in zip(data, expected):
+            for key, val in a.items():
+                if isinstance(val, str):
+                    assert val == b[key]
+                else:
+                    assert float(b[key]) == pytest.approx(val)
+
+
+def test_displaced_transfer(tmp_path):
+    x, y, truth = simulate("R", "offset30", 51)
+    for f in ["in", "ref", "points"]:
+        (tmp_path / f).mkdir()
+    for b in BONES:
+        for folder, a in [
+            ("in", x[b]),
+            ("ref", y[b]),
+            ("points", apply(markers("R", b), truth[b])),
+        ]:
+            np.savetxt(tmp_path / folder / (b + ".csv"), a, delimiter=",")
+    subprocess.run(
+        [sys.executable, str(ROOT / "transfer.py"), "in", "ref", "points", "out"],
+        cwd=tmp_path,
+        check=True,
+    )
+    for b in BONES:
+        p = np.loadtxt(tmp_path / "out" / (b + "_transferred.csv"), delimiter=",")
+        assert np.linalg.norm(p - markers("R", b), axis=1).mean() < 5
+    pose = solve(x, y, "Linked")
+    assert np.allclose(pose["tibia"][1], pose["fibula"][1])
+
+
+def test_ascii_stl(tmp_path):
+    f = tmp_path / "a.stl"
+    f.write_text(
+        "solid small\nvertex 0 0 0\nvertex 1 0 0\nvertex 0 1 0\nendsolid small"
+    )
+    v, t = stl(f)
+    assert v.shape == (3, 3) and t.shape == (1, 3)
