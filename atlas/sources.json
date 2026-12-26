@@ -1,0 +1,34 @@
+{
+  "R_femur": {
+    "id": "FMA24474",
+    "sha256": "a47d03f9a1064bab3db90876e05729924e8c4667c78c1e6373fb42d191cd5563"
+  },
+  "R_tibia": {
+    "id": "FMA24477",
+    "sha256": "93c9c1b04dff757fc170e7e6bdd682f94816579c18c2fe0aa2170371c24635c2"
+  },
+  "R_fibula": {
+    "id": "FMA24480",
+    "sha256": "972e74cb7f9d774c8dbf477542414acba7d02358fb090726a1ec2ffa57a44357"
+  },
+  "R_patella": {
+    "id": "FMA24486",
+    "sha256": "bf7bcd3d2b546a06e5d5be1cec4540a2a228c28501d50397b2f72e5a4e543aab"
+  },
+  "L_femur": {
+    "id": "FMA24475",
+    "sha256": "31a0bc2939b51bca3edec6704702cebe9f9119f8d7fdbdae67c3417777bbe47e"
+  },
+  "L_tibia": {
+    "id": "FMA24478",
+    "sha256": "fa05a615a99e861a3967debaf6357bfc7a24213a26dd1e1970ffcbb1d68b86f7"
+  },
+  "L_fibula": {
+    "id": "FMA24481",
+    "sha256": "d7555b41d63678b6f5d45c4d4487cce3715411c16edab75532f51f48c8a6b39d"
+  },
+  "L_patella": {
+    "id": "FMA24487",
+    "sha256": "cf198828035679bf6cc9b4049c79e16b63e0c60ff807f4edb04c218b86551d89"
+  }
+}
