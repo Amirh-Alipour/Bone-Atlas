@@ -80,6 +80,4 @@ Outputs include per-bone 4×4 source-to-target matrices and transferred coordina
 
 ## Data and contributions
 
-BodyParts3D, © The Database Center for Life Science licensed under [CC Attribution-Share Alike 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/). Geometry via [Kevin Mattheus Moerman's conversion](https://github.com/Kevin-Mattheus-Moerman/BodyParts3D). Converted data and adapted atlas displays retain the same terms. See [provenance](atlas/NOTICE.md). No institutional endorsement is implied.
-
-This independent study was inspired by lower-limb annotation work. ChatGPT assisted with design, code, testing, visualization and writing. The methods combine established registration techniques. The repository makes no claim of clinical validation or algorithmic novelty.
+BodyParts3D, © The Database Center for Life Science licensed under [CC Attribution-Share Alike 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/). Geometry via [Kevin Mattheus Moerman's conversion](https://github.com/Kevin-Mattheus-Moerman/BodyParts3D). Converted data and adapted atlas displays retain the same terms. See [provenance](atlas/NOTICE.md).
