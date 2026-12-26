@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bone ICP · Transfer explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ee;color:#153538;font:15px/1.5 system-ui,sans-serif}
+main{width:min(1120px,94%);margin:30px auto}h1{font-size:clamp(28px,4vw,48px);font-weight:620;letter-spacing:-.05em;line-height:1.04;margin:12px 0}
+small,label{font:600 11px/1.4 monospace;text-transform:uppercase;letter-spacing:.09em}
+small{color:#08796f}p{margin:10px 0;color:#52686a}header,.row,.panel,.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{justify-content:space-between}select,button{padding:10px 14px;border:1px solid #c1cdca;border-radius:6px;background:white;color:#153538;cursor:pointer;font:550 14px system-ui}
+label{position:relative}label span{position:absolute;bottom:0;left:0;right:0;height:44px;padding:10px 12px;pointer-events:none;background:#fff;border:1px solid #c1cdca;border-radius:6px;letter-spacing:normal;text-transform:none;font:550 14px/22px system-ui}label span:after{content:"⌄";float:right}select:focus+span{outline:2px solid #08796f}select{height:44px;padding:0 12px;display:block;width:100%;margin-top:5px}label{flex:1;min-width:110px}.row{margin:22px 0;align-items:end}button:hover{background:#e2f5ef}
+.panel{display:grid;grid-template-columns:1.65fr 1fr;align-items:stretch}
+section{border:1px solid #dfe3dd;background:#fff;border-radius:15px;padding:22px;min-width:0}
+.view{background:#102e36;color:#dbf8ed;position:relative;padding:16px}
+canvas{display:block;width:100%;height:420px;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.legend{font-size:13px;justify-content:center}.legend b{font-size:17px}
+input{accent-color:#00b79b;max-width:95px;vertical-align:middle}
+h2{font-size:20px;letter-spacing:-.03em;margin:0}
+#metric{font-size:44px;font-weight:650;letter-spacing:-.05em;line-height:1.5}
+#table{margin-top:15px}#table button{width:100%;display:flex;justify-content:space-between;border:0;border-bottom:1px solid #edf1ef;border-radius:0;font:14px monospace}#table button.selected{background:#def5ec;color:#005e53}
+footer{padding:18px 4px;color:#496163;font-size:13px}
+@media(max-width:700px){.panel{grid-template-columns:1fr}canvas{height:340px}.row{gap:9px}section{padding:15px}main{margin-top:15px}}
+</style>
+<main>
+<header><div><small>Bone ICP &nbsp; / &nbsp; 3D registration study</small><h1>Where do the points land?</h1></div><button id="worst">Inspect worst trial ↗</button></header>
+<p>Explore 100 unseen surface points per trial. Drag to rotate the view. Choose a method to compare its predictions with the known targets.</p>
+<div class="row"><label>Geometry<select id="bone"></select></label><label>Simulation<select id="scenario"></select></label><label>Seed<select id="seed"></select></label><label>Method<select id="method"></select></label><button id="reset">Reset view</button></div>
+<div class="panel">
+<section class="view">
+<div class="legend"><span><b style="color:#67efcf">●</b> Target</span><span><b style="color:#ff9565">○</b> Predicted</span><span><input type="checkbox" id="lines" checked> Errors</span></div>
+<canvas id="cloud" aria-label="Rotatable projection of reference and predicted surface probes"></canvas>
+<div class="legend"><span>Zoom <input id="zoom" type="range" min=".5" max="4" step=".1" value="1"></span><span id="scale"></span></div>
+</section>
+<section>
+<small>Probe RMSE · selected trial</small><div id="metric"></div><div id="detail"></div>
+<div id="table"></div><p id="stat"></p>
+</section></div>
+<footer id="desc"></footer>
+<small>Rigid simulation only · No patient scans · Lower errors are better</small>
+</main>
+<script>
+const data=__RESULTS__;
+const $=id=>document.getElementById(id);
+const fill=(id,arr)=>$(id).replaceChildren(...arr.map(x=>new Option(id==='scenario'?data.cases[x]:x,x)));
+fill('bone',data.bones);fill('scenario',Object.keys(data.cases));fill('seed',data.seeds);fill('method',data.methods);
+$('bone').value='tibia';$('scenario').value='mixed';$('method').value='Shortlist';
+let yaw=-.35,pitch=.12,drag,points=[];
+const apply=(m,p)=>[0,4,8].map(i=>m[i]*p[0]+m[i+1]*p[1]+m[i+2]*p[2]+m[i+3]);
+function draw(){
+ const canvas=$('cloud'),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;
+ canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);
+ const scale=Math.min(w,h)/540*Number($('zoom').value);
+ const proj=([x,y,z])=>[w/2+scale*(x*Math.cos(yaw)+z*Math.sin(yaw)),h/2-scale*(y*Math.cos(pitch)+Math.sin(pitch)*(z*Math.cos(yaw)-x*Math.sin(yaw)))];
+ for (const [t,p] of points){
+  const a=proj(t),b=proj(p);
+  if($('lines').checked){ctx.strokeStyle='#ffb08d52';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()}
+  ctx.fillStyle='#67efcf';ctx.beginPath();ctx.arc(...a,2.1,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#ff9565';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(...b,3.8,0,Math.PI*2);ctx.stroke();
+ }
+ $('scale').textContent='Bar at left = 50 mm';ctx.fillStyle='#caf4ec';ctx.fillRect(10,h-10,50*scale,2)
+}
+function update(){
+ for(const el of document.querySelectorAll('select')){if(!el.nextElementSibling)el.after(document.createElement('span'));el.nextElementSibling.textContent=el.selectedOptions[0].textContent}
+ const b=$('bone').value,c=$('scenario').value,s=$('seed').value,m=$('method').value;
+ const run=data.runs[[b,c,s].join('/')],r=run[m];
+ points=data.probes[b+'/'+s].map(t=>[t,apply(r.slice(3),apply(run.input,t))]);
+ $('metric').textContent=r[0].toFixed(2)+' mm';
+ $('detail').textContent='95th percentile '+r[1].toFixed(2)+' mm · rotation error '+r[2].toFixed(2)+'°';
+ $('table').replaceChildren(...data.methods.map(k=>{
+  const btn=document.createElement('button');btn.className=k===m?'selected':'';
+  btn.textContent=k;const v=document.createElement('strong');v.textContent=run[k][0].toFixed(2)+' mm';btn.append(v);
+  btn.onclick=()=>{$('method').value=k;update()};return btn;
+ }));
+ const errors=data.seeds.map(j=>data.runs[[b,c,j].join('/')][m][0]).sort((a,b)=>a-b);
+ const median=(errors[Math.floor((errors.length-1)/2)]+errors[Math.floor(errors.length/2)])/2;
+ $('stat').textContent=m+' across '+errors.length+' seeds · median '+median.toFixed(2)+' mm. '+errors.filter(e=>e>10).length+ ' / '+errors.length+' above 10 mm.';
+ $('desc').textContent=({mixed:'150° rotation, 30% source clutter, 20% target crop and 10% target clutter.',ghost:'150° rotation, 20% target crop and a 35 mm shifted duplicate of part of the source.',partial:'The upper fifth of the target is missing.',clean:'Independent point sampling with no added noise.',large:'55° rotation.',stress:'150° rotation.',noise:'1 mm Gaussian noise on the source.'}[c]||data.cases[c]+' on the source.')+' The view shows clean evaluation probes after transfer. Lines join corresponding points. The 10 mm cutoff is descriptive.';
+ draw()
+}
+$('worst').onclick=()=>{const key=[$('bone').value,$('scenario').value].join('/')+'/',m=$('method').value;
+ $('seed').value=data.seeds.reduce((a,b)=>data.runs[key+a][m][0]>data.runs[key+b][m][0]?a:b);update()};
+$('reset').onclick=()=>{yaw=-.35;pitch=.12;$('zoom').value=1;draw()};
+document.querySelectorAll('select').forEach(el=>el.onchange=update);
+$('zoom').oninput=draw;$('lines').onchange=draw;
+$('cloud').onpointerdown=e=>{drag=[e.clientX,e.clientY];e.target.setPointerCapture(e.pointerId)};
+$('cloud').onpointermove=e=>{if(drag){yaw+=(e.clientX-drag[0])*.012;pitch+=(e.clientY-drag[1])*.012;drag=[e.clientX,e.clientY];draw()}};
+$('cloud').onlostpointercapture=()=>drag=null;
+window.onresize=draw;update()
+</script></html>
