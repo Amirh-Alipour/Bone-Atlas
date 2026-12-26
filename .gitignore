@@ -1,0 +1,12 @@
+data/
+__pycache__/
+.pytest_cache/
+.venv/
+smoke/
+*.pyc
+.ruff_cache/
+local/
+*.vtp
+*.stl
+*.dcm
+*.nii*
