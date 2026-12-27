@@ -1,14 +1,16 @@
-# Bone Atlas · Lower-limb landmark transfer
+# Bone Atlas
 
-**Can one rigid transform carry a landmark across a change in knee pose?** This project investigates a geometric question inspired by manual landmark annotation across standing and supine views. It combines an offline 3D workbench with two reproducible registration experiments.
+I wanted to move a point marked on a 3D bone surface to the same spot in a different pose. For a single bone, I can rotate and translate the whole surface. A bent knee makes that shortcut awkward. If I line up the thigh, the shin can still be several centimetres off.
+
+Bone Atlas lets you place a point on either leg and see where five alignment methods put it after a simulated change in knee angle.
 
 [Research presentation (PDF)](docs/Bone-Atlas.pdf) / [Open the offline workbench](docs/index.html) · [Study design](docs/joint.md) · [Trial data](results/joint_trials.csv) · [Single-bone benchmark](RIGID.md)
 
 ![Bilateral atlas with eight segmented surfaces, three linked cross-sections and point-transfer errors](docs/preview.png)
 
-### Try the experiment in 60 seconds
+## Try a 30° bend
 
-Download the repository, then open **docs/index.html** directly in a browser. GitHub's file viewer shows the source. The downloaded HTML contains all meshes, transformations and controls. No Python, network connection or external assets are needed for the viewer.
+Download the repository and open **docs/index.html** in a browser. The meshes and controls are inside the file. The viewer works offline.
 
 1. Choose **30° bend**, **Moved pose**, then **Side**. The thigh and shank rotate differently. Switch to **Reference** and **Front**.
 2. Select **Whole**, then **Refit**. Orange rings mark the returned points. Click a dot to inspect three intersecting sections. **Worst** focuses on the largest error among the original 80 probes.
@@ -33,11 +35,18 @@ Median RMSE in mm over 20 paired seeds per condition. Each trial measures 80 hel
 
 ![Median and interquartile ranges for five registration methods](results/joint.png)
 
-- **Sharing motion helps when the assumption holds.** With a neutral pose, pooling all four bones per leg gives the lowest median. With 30° flexion, one transformation cannot represent both segments. Fitting the tibia and fibula together stabilizes the narrow fibula.
-- **Initialization matters.** At 55°, the linked solution can settle into a poor alignment. Aligning the long axes first reduced median error from 19.26 to 0.68 mm.
-- **Rigid coupling can hide a mismatch.** An extra 4° rotation on the fibula raises Axis error to 4.62 mm. When the median surface residual exceeds 4 mm on either shank bone, Refit releases the constraint and refines both separately. The median drops to 0.98 mm, with a worst trial of 3.58 mm. The residual threshold is a scale-specific heuristic.
+## When to fit two bones together
 
-**Limits.** One bilateral atlas, known bone labels, clean target surfaces, idealized transformations and repeated simulations. The 700 comparisons are not independent patients. The 80 surface probes have no clinical names. This project tests transfer of supplied points. It does not detect anatomical landmarks or validate a medical device.
+I'd start with **Whole** for the neutral pose. It gave the lowest median error at 0.33 mm. At 30°, that same fit was off by 38.36 mm. Letting each bone move independently helped, but the narrow fibula was still hard to align. Fitting it together with the tibia brought the median down to 0.69 mm.
+
+Two experiments helped me separate the reasons a fit can go wrong.
+
+- **A poor starting position.** At 55°, I kept the two bones linked and changed how the fit started. Aligning their long axes first reduced the median error from 19.26 to 0.68 mm.
+- **A bad assumption about motion.** I gave the fibula an extra 4° of rotation. Now even a good starting position left the two bones pulling the fit in different directions. In this case, letting them move separately after the initial alignment reduced the median from 4.62 to 0.98 mm. The worst trial still reached 3.58 mm.
+
+That last step is **Refit**. It fits the two bones separately if the median distance to the target surface exceeds 4 mm on either bone. I would recheck that cutoff on a different atlas.
+
+All 700 comparisons reuse one bilateral atlas with known bone labels and clean target surfaces. The 80 test points are geometric probes. These results tell me how well a method transfers a supplied point under simulated motion. Finding a named landmark in a patient scan would require a separate study.
 
 ## Reproduce the joint study
 
