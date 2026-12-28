@@ -48,6 +48,19 @@ That last step is **Refit**. It fits the two bones separately if the median dist
 
 All 700 comparisons reuse one bilateral atlas with known bone labels and clean target surfaces. The 80 test points are geometric probes. These results tell me how well a method transfers a supplied point under simulated motion. Finding a named landmark in a patient scan would require a separate study.
 
+## What happens near the 4 mm cutoff?
+
+Try the 30° offset case with seeds 46 and 51. On the right leg, the [refit rule](articulated.py#L172-L182) checks the median distance from each aligned bone to the nearest target points. Either median must exceed 4 mm to trigger separate fits for both bones.
+
+| Seed | Tibia median | Fibula median | Separate fits? | Right fibula probe RMSE after Axis | After Refit |
+|---|---:|---:|---|---:|---:|
+| 46 | 3.695 mm | 3.942 mm | No | 11.298 mm | 11.298 mm |
+| 51 | 3.862 mm | 4.003 mm | Yes | 9.769 mm | 0.871 mm |
+
+A point can slide along the bone while remaining close to the surface. The two examples show why nearest-surface distance alone can miss a large transfer error. These are selected examples from the same atlas. They cannot establish a better cutoff.
+
+Run `python -m pytest -q tests/test_joint.py -k refit_gate` to check the branch taken for each seed. The [per-bone records](results/joint_poses.csv) contain the probe errors. The main table above pools all 80 probes and reports the median over 20 seeds.
+
 ## Reproduce the joint study
 
 Use Python 3.12. Dependencies are pinned. The eight converted surfaces are included.

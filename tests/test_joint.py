@@ -86,3 +86,22 @@ def test_ascii_stl(tmp_path):
     )
     v, t = stl(f)
     assert v.shape == (3, 3) and t.shape == (1, 3)
+
+
+@pytest.mark.parametrize("seed,expected_trigger", [(46, False), (51, True)])
+def test_refit_gate_on_right_shank(seed, expected_trigger):
+    """Check both sides of the 4 mm rule on the published offset example."""
+    from scipy.spatial import cKDTree
+    from articulated import refit
+
+    x, y, _ = simulate("R", "offset30", seed)
+    axis = solve(x, y, "Axis")
+    actual = refit(x, y, axis)
+    bones = ("tibia", "fibula")
+    residual = max(
+        np.median(cKDTree(y[b]).query(apply(x[b], axis[b]))[0]) for b in bones
+    )
+    assert bool(residual > 4) == expected_trigger
+    for bone in BONES:
+        changed = not np.allclose(apply(x[bone], axis[bone]), apply(x[bone], actual[bone]))
+        assert changed == (expected_trigger and bone in bones)
