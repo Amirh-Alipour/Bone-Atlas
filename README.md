@@ -1,10 +1,10 @@
 # Bone Atlas
 
-I wanted to move a point marked on a 3D bone surface to the same spot in a different pose. For a single bone, I can rotate and translate the whole surface. A bent knee makes that shortcut awkward. If I line up the thigh, the shin can still be several centimetres off.
+Bone Atlas compares five ways to transfer 3D points between simulated knee poses. It starts with labelled bone surfaces and a known point on each surface. The challenge is to recover that point after the thigh and shin move by different amounts.
 
-Bone Atlas lets you place a point on either leg and see where five alignment methods put it after a simulated change in knee angle.
+The experiment separates two sources of error. A large bend can give the registration algorithm a poor starting position. A small rotation of the fibula can break the assumption that it moves with the tibia. The offline viewer lets you inspect both failure modes on the same pair of legs.
 
-[Research presentation (PDF)](docs/Bone-Atlas.pdf) / [Open the offline workbench](docs/index.html) · [Study design](docs/joint.md) · [Trial data](results/joint_trials.csv) · [Single-bone benchmark](RIGID.md)
+[Study design](docs/joint.md) · [Trial data](results/joint_trials.csv) · [Research presentation (PDF)](docs/Bone-Atlas.pdf) · [Offline viewer](docs/index.html) · [Single-bone study](RIGID.md) · [Project history](CHANGELOG.md)
 
 ![Bilateral atlas with eight segmented surfaces, three linked cross-sections and point-transfer errors](docs/preview.png)
 
