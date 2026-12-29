@@ -1,12 +1,16 @@
 # Bone Atlas
 
-I got the idea for Bone Atlas while helping build a dataset at the University of Tehran. We worked mainly in Mimics Research and 3-matic Research, marking anatomical landmarks by hand. We had many cases to annotate and a tight deadline. Even for a single point, I had to find the right spot, switch between views, adjust the 3D model and check the placement again.
+**How accurately can a point marked on a bone be transferred when the knee bends?**
 
-**Once a point is marked on a bone, how accurately can we transfer it when the knee bends?**
+## From manual annotation to a simulation
 
-Bone Atlas compares five registration methods on a public 3D atlas. A simulated bend gives each point a known destination. The methods see the labelled bone surfaces. The 80 test points stay out of the fit, so we can measure how far each transferred point lands from its target.
+At the University of Tehran, I helped build a lower-limb dataset from paired standing and supine CT scans. I used Mimics Research and 3-matic Research to place and check landmarks on 3D bone models. The workflow called for 40 points per leg. Even a single point could take several adjustments across views. The team’s next goal was to transfer points from the standing scan to the supine scan and check their placement.
 
-[Study design](docs/joint.md) · [Trial data](results/joint_trials.csv) · [Research presentation (PDF)](docs/Bone-Atlas.pdf) · [Offline viewer](docs/index.html) · [Single-bone study](RIGID.md) · [Project history](CHANGELOG.md)
+I proposed Bone Atlas to study one part of that problem separately. Here the surfaces come from a public atlas and the motion is simulated. The 80 evaluation points are sampled geometric probes, distinct from the anatomical landmarks in the lab. No patient scans or lab annotations enter the benchmark.
+
+The simulation gives each probe a known destination. Five registration methods see the labelled bone surfaces, while the probes stay out of the fit. This makes it possible to measure the transfer error for each point.
+
+[Contributions](#project-background-and-contributions) · [Study design](docs/joint.md) · [Trial data](results/joint_trials.csv) · [Research presentation (PDF)](docs/Bone-Atlas.pdf) · [Offline viewer](docs/index.html) · [Single-bone study](RIGID.md) · [Project history](CHANGELOG.md)
 
 ![Bilateral atlas with eight segmented surfaces, three linked cross-sections and point-transfer errors](docs/preview.png)
 
@@ -23,7 +27,7 @@ Download the repository and open **docs/index.html** in a browser. The meshes an
 | Distance from the target at L Fibula · 06 | 15.27 mm | 0.41 mm |
 | [RMSE across all 80 points](results/joint_trials.csv#L660-L661) | 4.62 mm | 0.76 mm |
 
-The overall score hides how far this particular mark missed its target. To check the numbers, use **Export CSV** once per method and compare `error_mm` for `L_fibula`, point `06`. The [original presentation](docs/Bone-Atlas.pdf) shows the same point on slide 8.
+The overall score hides how far this particular mark missed its target. To check the numbers, use **Export CSV** once per method and compare `error_mm` for `L_fibula`, point `06`. The [study presentation](docs/Bone-Atlas.pdf) shows the same point on slide 8.
 
 Use **Moved pose** and **Side** to see how the thigh and shin move. **Place point** adds a probe to a visible surface. New probes persist during the session and stay out of the benchmark.
 
@@ -117,7 +121,11 @@ Outputs include per-bone 4×4 source-to-target matrices and transferred coordina
 
 ## Project background and contributions
 
-I proposed Bone Atlas based on my experience with manual annotation. The [original slides](https://github.com/Amirh-Alipour/Bone-Atlas/blob/4ac0ad7013d8eaca246db771bb6d712e17c431d4/docs/Bone-Atlas.pdf) record the motivation on slide 2 and the contributions to design, implementation, testing, visualization and writing on slide 13. The [rigid study credits](RIGID.md#L93) and [later refit diagnostics](https://github.com/Amirh-Alipour/Bone-Atlas/pull/2) document the development assistance.
+I brought the annotation experience, proposed the point-transfer question and described how a person checks a mark across views. The 40-point workflow on each side motivated the probe count in this study.
+
+AI helped design the experiments and generated substantial parts of the registration and simulation code, tests, 3D viewer, figures and documentation. The [rigid study](RIGID.md#credits), [refit diagnostics](https://github.com/Amirh-Alipour/Bone-Atlas/pull/2) and [annotation walkthrough](https://github.com/Amirh-Alipour/Bone-Atlas/pull/4) document that work. The [study slides](docs/Bone-Atlas.pdf) summarize the method and credits.
+
+The [initial series of commits](https://github.com/Amirh-Alipour/Bone-Atlas/commits/4ac0ad7013d8eaca246db771bb6d712e17c431d4) groups the solver, experiments and viewer by topic. The timestamps reflect publication in a batch. The simulation has no clinical validation and does not measure annotation time.
 
 ## Data credits
 

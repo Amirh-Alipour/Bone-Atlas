@@ -90,4 +90,4 @@ These are synthetic transformations of three generic geometries. One mesh per bo
 
 ### Credits
 
-Geometry from [OpenSim models](https://github.com/opensim-org/opensim-models). The project uses NumPy, SciPy and Matplotlib. ChatGPT assisted with implementation, experiment design, testing and documentation. No claim of a new ICP algorithm is made.
+Geometry from [OpenSim models](https://github.com/opensim-org/opensim-models). The project uses NumPy, SciPy and Matplotlib. AI helped design the experiments and generated substantial parts of the implementation, tests and documentation. See [project background and contributions](README.md#project-background-and-contributions) for the annotation workflow behind the study. No claim of a new ICP algorithm is made.
