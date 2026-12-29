@@ -169,14 +169,27 @@ def evaluate(task):
     return rows
 
 
+SHANK = ("tibia", "fibula")
+REFIT_CUTOFF_MM = 4.0
+
+
+def refit_decision(aligned, target):
+    """Report each median in mm and decide using the unrounded values."""
+    distances = {
+        bone: float(np.median(cKDTree(target[bone]).query(aligned[bone])[0]))
+        for bone in SHANK
+    }
+    return distances, max(distances.values()) > REFIT_CUTOFF_MM
+
+
 def refit(x, y, fits):
     out = fits.copy()
     from registration import icp
 
-    pair = ("tibia", "fibula")
-    aligned = {b: apply(x[b], fits[b]) for b in pair}
-    if any(np.median(cKDTree(y[b]).query(aligned[b])[0]) > 4 for b in pair):
-        for b in pair:
+    aligned = {b: apply(x[b], fits[b]) for b in SHANK}
+    _, should_refit = refit_decision(aligned, y)
+    if should_refit:
+        for b in SHANK:
             step = icp(aligned[b], y[b], keep=None, limit=60)
             out[b] = compose((step.rotation, step.translation), fits[b])
     return out

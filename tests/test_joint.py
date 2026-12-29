@@ -105,3 +105,16 @@ def test_refit_gate_on_right_shank(seed, expected_trigger):
     for bone in BONES:
         changed = not np.allclose(apply(x[bone], axis[bone]), apply(x[bone], actual[bone]))
         assert changed == (expected_trigger and bone in bones)
+
+
+@pytest.mark.parametrize("bone", ["tibia", "fibula"])
+@pytest.mark.parametrize("distance,expected", [(3.9999, False), (4.0, False), (4.0001, True)])
+def test_refit_boundary_uses_unrounded_medians(bone, distance, expected):
+    from articulated import SHANK, refit_decision
+
+    target = {b: np.zeros((1, 3)) for b in SHANK}
+    aligned = target.copy()
+    aligned[bone] = np.array([[0, 0, 0], [distance, 0, 0], [9, 0, 0]])
+    medians, decision = refit_decision(aligned, target)
+    assert medians[bone] == pytest.approx(distance)
+    assert decision is expected
