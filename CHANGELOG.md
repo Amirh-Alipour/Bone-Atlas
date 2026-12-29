@@ -2,6 +2,10 @@
 
 The study uses commit snapshots. As of 28 December 2026, the repository has no tagged release. Dates refer to Git commits in UTC.
 
+## 29 December 2026 · Inspecting each leg
+
+[PR #2](https://github.com/Amirh-Alipour/Bone-Atlas/pull/2) added a [CSV report](inspect_refit.py) for the two median surface distances on each leg. The solver and the report share the same strict 4 mm rule. In the offset case, seed 46 triggers a separate fit on the left only, and seed 51 triggers it on both sides. The published benchmark tables are unchanged.
+
 ## 28 December 2026 · Testing the cutoff
 
 [The regression test](https://github.com/Amirh-Alipour/Bone-Atlas/commit/cfd996b105a27b35f4e4648bc3875d05a30a494a) checks two right-leg trials with the same simulated 4° fibular offset. In trial 46, both median surface distances stay below 4 mm and the fit stays shared. In trial 51, the fibula crosses the threshold and the two bones get separate fits.
