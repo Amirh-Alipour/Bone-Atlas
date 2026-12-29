@@ -61,6 +61,8 @@ A point can slide along the bone while remaining close to the surface. The two e
 
 Run `python -m pytest -q tests/test_joint.py -k refit_gate` to check the branch taken for each seed. The [per-bone records](results/joint_poses.csv) contain the probe errors. The main table above pools all 80 probes and reports the median over 20 seeds.
 
+Run `python inspect_refit.py offset30 46 51` to print the median surface distances for both legs as CSV. The last column indicates whether either bone crossed the strict 4 mm cutoff, before rounding. These distances drive the decision. Measuring transfer error separately requires the known probe locations in the simulation. The command writes to standard output and leaves the study files untouched.
+
 ## Reproduce the joint study
 
 Use Python 3.12. Dependencies are pinned. The eight converted surfaces are included.

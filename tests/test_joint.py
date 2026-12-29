@@ -118,3 +118,17 @@ def test_refit_boundary_uses_unrounded_medians(bone, distance, expected):
     medians, decision = refit_decision(aligned, target)
     assert medians[bone] == pytest.approx(distance)
     assert decision is expected
+
+
+def test_inspect_published_gates():
+    output = subprocess.check_output(
+        [sys.executable, str(ROOT / "inspect_refit.py"), "offset30", "46", "51"],
+        text=True,
+    )
+    rows = list(csv.DictReader(output.splitlines()))
+    assert [(r["seed"], r["side"]) for r in rows] == [
+        ("46", "R"), ("46", "L"), ("51", "R"), ("51", "L")
+    ]
+    assert [rows[i]["refit"] for i in (0, 2)] == ["False", "True"]
+    assert float(rows[0]["fibula_mm"]) == pytest.approx(3.942, abs=0.0005)
+    assert float(rows[2]["fibula_mm"]) == pytest.approx(4.003, abs=0.0005)
