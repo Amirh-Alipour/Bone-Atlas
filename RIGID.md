@@ -2,7 +2,7 @@
 
 **How much does an alignment error move a point that was never used to fit the transformation?**
 
-Work on manually matching lower-limb landmarks across patient positions motivated this independent computational study. It isolates one question from that wider problem. If the same rigid bone is observed from two poses, how well can the recovered transformation transfer unseen points when a surface is missing or contaminated?
+Manually matching anatomical landmarks between standing and supine CT scans at the [University of Tehran](README.md#research-at-the-university-of-tehran) motivated this separate experiment on public bone models. If the same rigid bone is observed from two poses, how well can the recovered transformation transfer unseen points when a surface is missing or contaminated?
 
 ![Four projected views of tibia registration showing an initial pose, two baselines and the final method](results/alignment.png)
 

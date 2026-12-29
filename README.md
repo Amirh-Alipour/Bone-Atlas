@@ -2,11 +2,15 @@
 
 **How accurately can a point marked on a bone be transferred when the knee bends?**
 
-## From manual annotation to a simulation
+## Research at the University of Tehran
 
-At the University of Tehran, I helped build a lower-limb dataset from paired standing and supine CT scans. I used Mimics Research and 3-matic Research to place and check landmarks on 3D bone models. The workflow called for 40 points per leg. Even a single point could take several adjustments across views. The team’s next goal was to transfer points from the standing scan to the supine scan and check their placement.
+Since March 2025, I have worked as an undergraduate research assistant in the AI Laboratory at the University of Tehran’s Faculty of Mechanical Engineering, under the supervision of Dr. Kashani and a PhD student in the lab.
 
-I proposed Bone Atlas to study one part of that problem separately. Here the surfaces come from a public atlas and the motion is simulated. The 80 evaluation points are sampled geometric probes, distinct from the anatomical landmarks in the lab. No patient scans or lab annotations enter the benchmark.
+I built a dataset from CT scans of both legs of 200 patients. Using Mimics Research and 3-matic Research, I segmented and reconstructed the femur, tibia, fibula and patella in 3D. I annotated 80 anatomical landmarks per patient and manually matched each landmark between the standing and supine scans. These paired annotations support an ongoing deep learning study on detecting genu varum and genu valgum.
+
+## What Bone Atlas tests
+
+Manually matching the same point across two scans led me to ask how accurately a registration algorithm could transfer it. Bone Atlas explores that question separately using public 3D bone surfaces and simulated knee motion. Its 80 test points are geometric samples. The benchmark uses no patient scans or lab annotations and does not evaluate detection of genu varum or genu valgum.
 
 The simulation gives each probe a known destination. Five registration methods see the labelled bone surfaces, while the probes stay out of the fit. This makes it possible to measure the transfer error for each point.
 
@@ -121,7 +125,7 @@ Outputs include per-bone 4×4 source-to-target matrices and transferred coordina
 
 ## Project background and contributions
 
-I brought the annotation experience, proposed the point-transfer question and described how a person checks a mark across views. The 40-point workflow on each side motivated the probe count in this study.
+I proposed the point-transfer question based on my work reconstructing bones and pairing landmarks across scans. The lab’s 80 landmarks per patient inspired the number of probes in the [simulation protocol](docs/joint.md).
 
 AI helped design the experiments and generated substantial parts of the registration and simulation code, tests, 3D viewer, figures and documentation. The [rigid study](RIGID.md#credits), [refit diagnostics](https://github.com/Amirh-Alipour/Bone-Atlas/pull/2) and [annotation walkthrough](https://github.com/Amirh-Alipour/Bone-Atlas/pull/4) document that work. The [study slides](docs/Bone-Atlas.pdf) summarize the method and credits.
 
