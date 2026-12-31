@@ -1,8 +1,10 @@
 import argparse
+import csv
 from pathlib import Path
 
 import numpy as np
 
+import paired
 from align import load_xyz
 from articulated import BONES, METHODS, apply, solve
 from geometry import sample
@@ -45,6 +47,11 @@ def main():
     for name in ["source", "target", "points", "output"]:
         parser.add_argument(name, type=Path)
     parser.add_argument("--method", choices=METHODS, default="Refit")
+    parser.add_argument(
+        "--review-pairs",
+        type=Path,
+        help="CSV with bone, source row numbers a,b and independently marked target XYZs",
+    )
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Use a new output directory")
@@ -61,7 +68,13 @@ def main():
     if not points:
         parser.error("No point files found")
     fits = solve(x, y, args.method)
+    rows = paired.review(args.review_pairs, points, fits) if args.review_pairs else []
     args.output.mkdir(parents=True)
+    if rows:
+        with (args.output / "pair_review.csv").open("w", newline="") as stream:
+            writer = csv.writer(stream)
+            writer.writerow(paired.OUTPUT)
+            writer.writerows(rows)
     for b, (r, t) in fits.items():
         a = np.eye(4)
         a[:3, :3] = r
