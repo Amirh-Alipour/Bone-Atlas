@@ -56,6 +56,19 @@ def test_study():
                     assert float(b[key]) == pytest.approx(val)
 
 
+def test_reject_incomplete_joint_study():
+    with (ROOT / "results/joint_poses.csv").open() as f:
+        rows = [r for r in csv.DictReader(f) if r["seed"] == "40"]
+    missing = [r for r in rows if (r["case"], r["method"]) != ("bend30", "Axis")]
+    with pytest.raises(ValueError, match="every case"):
+        summarize(missing, seeds=[40])
+    with pytest.raises(ValueError, match="duplicate bone"):
+        summarize(rows + [rows[0]], seeds=[40])
+    rows[0]["m3"] = "inf"
+    with pytest.raises(ValueError, match="Invalid rigid pose"):
+        summarize(rows, seeds=[40])
+
+
 def test_displaced_transfer(tmp_path):
     x, y, truth = simulate("R", "offset30", 51)
     for f in ["in", "ref", "points"]:

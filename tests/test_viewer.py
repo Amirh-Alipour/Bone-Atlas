@@ -33,13 +33,17 @@ const D = {src:{[key]:[[0,1,0]]}};
 const apply = (m,p) => p.map((v,j)=>v+m[j]);
 const sub = (a,b) => a.map((v,j)=>v-b[j]);
 const norm = p => Math.hypot(...p);
-const download = rows => console.log(rows.join("\\n"));
+const download = (rows, filename) => {
+  console.error(filename);
+  console.log(rows.join("\\n"));
+};
 review = {clicks:[[1,4,4],[9,2,4]], rating:"uncertain"};
 saveReview();
 """
     result = subprocess.run(
         ["node", "-"], input=script, text=True, capture_output=True, check=True
     )
+    assert result.stderr.strip() == "review-offset30-46-Refit-R_fibula-05-06.csv"
     rows = list(csv.DictReader(StringIO(result.stdout)))
     assert [r["role"] for r in rows] == ["A", "B", "M"]
     assert all(r["review_rating"] == "uncertain" for r in rows)

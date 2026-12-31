@@ -42,3 +42,18 @@ def test_research_summary(folder, module, args):
     else:
         assert len(actual) == 4
         assert all(int(r["legs"]) == 40 for r in actual)
+
+
+def test_density_requires_complete_groups_and_consistent_decisions():
+    from research.density.summarize_density import validate
+
+    with (ROOT / "research/density/trials.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    with pytest.raises(ValueError, match="Missing 40"):
+        validate(rows[40:])
+    with pytest.raises(ValueError, match="Duplicate"):
+        validate(rows + [rows[0]])
+    rows[0]["tibia_median"] = rows[0]["fibula_median"] = "4.0"
+    rows[0]["triggered"] = "1"
+    with pytest.raises(ValueError, match="4 mm decision"):
+        validate(rows)
