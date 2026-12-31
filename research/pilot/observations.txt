@@ -1,0 +1,10 @@
+Operator: OpenAI Codex, not a human participant. UI clicks on visible screenshots in Chrome. The protocol was saved locally before trial 1. No external preregistration. The initial UI displays the reference model outside Pair review. Target data were not read from the exports before the six trials were complete. The UI showed scores after each trial. Learning is possible.
+The other seven layers were hidden. Moved poses were inspected from front and side. The reference views differed by pair. Approximate screenshot click positions below are for tracing the session, not instructions to replay coordinates.
+T1 01-02   Top oblique, ridge and rim. A (277,429) B (246,418). Clear.
+T2 07-08   Side, height along shaft difficult. A (272,448) B (288,491). Needs another review.
+T3 11-12   Front, distal boundary difficult. A (287,611) B (261,638). Uncertain.
+T4 05-06   Side, second contour ambiguous. A (275,394) B (295,426). Uncertain.
+T5 03-04   Tilted front, apparent agreement of profile. A (254,386) B (286,405). Clear.
+T6 09-10   Reverse view, ambiguous height on smooth shaft. A (277,543) B (263,582). Needs another review.
+The viewer rejected off-surface clicks before B in T2, T3 and T4. No accepted marks were replaced. All raw CSVs were downloaded via Save review CSV and renamed in sequence. Approximate views are not standardized. Pairs vary in span and visibility. End/middle ranks are proxies. Angles between residual vectors are exploratory post-hoc diagnostics.
+Atlas derived coordinates: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan, https://creativecommons.org/licenses/by-sa/2.1/jp/ . Geometry via Kevin Mattheus Moerman, adapted by Bone Atlas. Source https://github.com/Amirh-Alipour/Bone-Atlas/tree/28f396c5f202aae0e7269e487f61ccf522bdb6bb

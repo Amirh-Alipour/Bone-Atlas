@@ -1,0 +1,11 @@
+Bone Atlas 28f396c | Codex visual pilot | Fixed before the first trial
+Question: In this viewer, are my first visual matches less accurate on the shaft than near the ends of the left tibia? Prediction: higher median midpoint error for the middle group.
+One simulated atlas. L Tibia, bend30, seed 54, Refit. Geometric probes sorted from superior to inferior. Predefined proxy groups by rank, not validated anatomical labels. Fixed interleaved order, no shared points.
+T1 01/02 outer
+T2 07/08 middle
+T3 11/12 outer
+T4 05/06 middle
+T5 03/04 outer
+T6 09/10 middle
+Observe moved pose; mark A then B on the reference from visible images. Rotation, hiding neighbors and inspecting sections allowed. Keep first valid placements, no corrections after scoring. Rate the pair before Reveal errors: Clear if both positions seem visually identifiable, Uncertain if one is ambiguous, Needs another review if both are or the viewing angle is inadequate. Save review CSV for every trial.
+Primary endpoint mark_error_mm at M per pair. Secondary mean of A and B mark_error_mm, worst endpoint and comparison with Refit. Data are from one AI operator using UI clicks. No calibration, time, patient or human-skill inference. The viewer can display all reference points outside review mode. This is not a blinded clinical study.
