@@ -142,7 +142,8 @@ function change() {
     ? "Moved surfaces · input"
     : "Reference · returned points";
   $("info").textContent = notes[$("scenario").selectedIndex];
-  select(sel);
+  if (review) updatePair();
+  else select(sel);
 }
 function pos(j) {
   const { p, i } = pts[j];
@@ -313,6 +314,10 @@ function model() {
   ctx.putImageData(img, 0, 0);
   ctx.lineWidth = d;
   projection = pts.map((p, j) => project(...pos(j)));
+  if (review) {
+    drawPair(ctx, project, d);
+    return;
+  }
   for (let j of [...pts.keys(), sel]) {
     if (!visible[pts[j].i] || (!$("marks").checked && j !== sel)) continue;
     const [x, y] = projection[j],
@@ -396,7 +401,7 @@ function section(id) {
   ctx.lineWidth = d * 0.8;
   line(ctx, [0, b], [w, b], "#fe958480");
   line(ctx, [a, 0], [a, h], "#6ffcdc85");
-  if ($("marks").checked)
+  if (!review && $("marks").checked)
     pts.forEach((p, j) => {
       const u = pos(j);
       if (visible[p.i] && Math.abs(u[z] - c) < 3)
@@ -445,7 +450,7 @@ mv.onpointerup = (e) => {
   if (!clicked) return;
   const x = Math.round((e.offsetX * mv.width) / mv.clientWidth),
     y = Math.round((e.offsetY * mv.height) / mv.clientHeight);
-  if (placing) {
+  if (placing || (review && !source && review.stage === "mark")) {
     if (x < 0 || y < 0 || x >= mv.width || y >= mv.height) return;
     const k = y * mv.width + x,
       i = ids[k];
@@ -460,6 +465,10 @@ mv.onpointerup = (e) => {
         (basis[3 + j] * (y - mv.height / 2)) / factor +
         basis[6 + j] * buffer[k],
     );
+    if (review) {
+      markAnchor(i, p);
+      return;
+    }
     append(
       i,
       source ? inverse(D.src[key][i], p) : p,
@@ -469,6 +478,7 @@ mv.onpointerup = (e) => {
     sel = pts.length - 1;
     change();
   } else {
+    if (review) return;
     let best = (16 * mv.width) / mv.clientWidth,
       idx = -1;
     projection.forEach(([a, b], j) => {
@@ -482,7 +492,7 @@ mv.onpointerup = (e) => {
   }
 };
 $("focus").onclick = () => {
-  center = pos(sel);
+  center = review ? focus : pos(sel);
   zoom = 3.5;
   model();
 };
@@ -525,7 +535,8 @@ $("reset").onclick = () => {
   pitch = 0.03;
   placement(false);
   $("all").click();
-  select(sel);
+  if (review) updatePair();
+  else select(sel);
 };
 $("scenario").onchange = $("seed").onchange = change;
 $("pick").onchange = () => select(+$("pick").value);
@@ -578,13 +589,17 @@ $("export").onclick = () => {
       ].join(","),
     ),
   );
+  download(rows, "transfer-" + key.replace("/", "-") + "-" + method + ".csv");
+};
+function download(rows, filename) {
   const el = document.createElement("a");
   el.href = URL.createObjectURL(
     new Blob([rows.join("\n")], { type: "text/csv" }),
   );
-  el.download = "transfer-" + key.replace("/", "-") + "-" + method + ".csv";
+  el.download = filename;
   el.click();
   setTimeout(() => URL.revokeObjectURL(el.href), 5000);
 };
+installPairReview();
 window.onresize = draw;
 change();

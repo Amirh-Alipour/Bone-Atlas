@@ -7,7 +7,7 @@
 <main><div class="tools">
 <label>Scenario<select id="scenario"></select></label><label>Seed<select id="seed"></select></label>
 <div class="inline"><button id="ref" class="on">Reference</button><button id="src">Moved pose</button></div>
-<div class="grow"></div>
+<button id="pairMode" aria-pressed="false">Pair review</button><div class="grow"></div>
 <button id="front">Front</button><button id="side">Side</button><button id="knee">Knee detail</button><button id="reset">Reset</button>
 </div>
 <div class="layout">
@@ -20,18 +20,44 @@
 <section><canvas id="s"></canvas><div class="head"><b>SA</b>Sagittal<span id="zs"></span></div></section>
 </div>
 <aside>
-<div class="group"><div class="between"><strong>Transfer error</strong><small>80 PROBES</small></div>
+<div id="review" class="group" hidden>
+  <div class="between"><strong>Midpoint review</strong><button id="exitPair">Exit</button></div>
+  <p id="step" role="status"></p>
+  <select aria-label="Review bone" id="bone"></select>
+  <div class="between" id="anchors">
+    <label>A <select id="first"></select></label><label>B <select id="second"></select></label>
+  </div>
+  <div class="between"><button id="startPair">Mark on reference</button><button id="backPair">Undo</button></div>
+  <div id="certainty" hidden>
+    <label>How sure are you of the pair?
+      <select id="rating">
+        <option value="unrated">Skip rating</option>
+        <option value="clear">Clear</option>
+        <option value="uncertain">Uncertain</option>
+        <option value="second_review">Needs another review</option>
+      </select>
+    </label>
+  </div>
+  <div id="inspectPair" hidden>Inspect
+    <button id="seeA">A</button> <button id="seeM">M</button> <button id="seeB">B</button>
+  </div>
+  <div id="pairResult"></div>
+  <button id="savePair" hidden>Save review CSV ↓</button>
+</div>
+<div id="scores" class="group"><div class="between"><strong>Transfer error</strong><small>80 PROBES</small></div>
 <div id="metric"></div><div id="methods"></div></div>
-<div class="group"><div class="between"><strong>Selected point</strong><button id="jump">Worst</button></div>
+<div id="single" class="group"><div class="between"><strong>Selected point</strong><button id="jump">Worst</button></div>
 <div class="between" id="nav"><button id="prev">‹</button><select id="pick" aria-label="Point"></select><button id="next">›</button></div><div id="coords"></div><div class="key">● Active pose &nbsp; <span>○ Returned</span></div></div>
 <div class="group"><div class="between"><strong>Layers</strong><button id="all">Show all</button></div><div id="layers"></div><div class="between"><label><input id="marks" type="checkbox" checked> Points</label><label><input id="errors" type="checkbox" checked> Errors</label></div></div>
 </aside>
 </div>
 <div class="note"><b id="info"></b><span id="hint"></span></div>
 <details><summary>Controls, assumptions &amp; credits</summary>
+<p>Pair review is optional. Select two probes or previously placed points on one bone in the moved pose. Study them from multiple angles, then mark them in order on the reference surface. Drag to rotate, click to place and use Undo to retry. Inspect both picks before revealing the errors. The optional rating is your own judgement. The midpoint lies halfway along the straight segment, even inside a bone. Save the review before restarting or exiting. Only the review CSV includes the new marks.</p>
 <p>Drag to orbit. Zoom with the wheel or +/−. Select a point to move the three section planes. Click a section to reposition the crosshair. Use Place point and click a visible 3D surface to add a probe. Custom points follow the selected bone and are excluded from benchmark scores. Export before closing to keep them.</p>
 <p>The eight surfaces are shown in full, including for cropped simulations. Colored sections are triangle-plane intersections. There is no CT intensity data. Solid dots represent reference probes. Orange rings show returned points in the reference view. In moved pose mode the dots are displaced source probes. All point markers are drawn through the surface for visibility.</p>
 <p>Whole fits each leg, Separate fits each bone, Linked groups the two shank bones, Axis adds a long-axis initialization and Refit can release that coupling. Tissue motion, diagnosis and clinical accuracy are outside this model.</p>
 <p>BodyParts3D, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/">CC Attribution-Share Alike 2.1 Japan</a>. Atlas surfaces and derived views are adapted under the same license. Anatomical model via Kevin Mattheus Moerman. Synthetic motion and geometric probes. Research demonstration only.</p></details>
 </main><script>const D=__DATA__;
+/*PAIR*/
 /*CODE*/</script></body></html>

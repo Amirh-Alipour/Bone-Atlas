@@ -499,3 +499,68 @@ select {
     font-size: 12px;
   }
 }
+#review {
+  background: #f3fbf9;
+  border-radius: 14px 14px 0 0;
+}
+#step {
+  font-size: 13px;
+  min-height: 38px;
+  margin: 8px 0;
+}
+#bone, #anchors label, #savePair {
+  width: 100%;
+}
+#anchors {
+  margin: 8px 0 12px;
+}
+#anchors label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+#anchors select {
+  flex: 1;
+  min-width: 0;
+  width: 65px;
+}
+#pairResult {
+  font-size: 12px;
+  margin-top: 10px;
+}
+#pairResult table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  margin: 6px 0;
+}
+#pairResult tr > :first-child {
+  text-align: left;
+}
+#startPair, #savePair {
+  background: #087567;
+  border-color: #087567;
+  color: white;
+}
+#savePair {
+  margin-top: 10px;
+}
+body.pairing #marks, body.pairing #errors,
+body.pairing #layers + .between {
+  display: none;
+}
+@media (max-width: 980px) {
+  body.pairing aside { grid-row: 1; }
+}
+#certainty, #inspectPair {
+  margin-top: 10px;
+  font-size: 13px;
+}
+#rating {
+  margin-top: 5px;
+  width: 100%;
+}
+#inspectPair button {
+  margin-left: 5px;
+}

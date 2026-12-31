@@ -52,6 +52,7 @@ def main():
     page = (
         read("index.html")
         .replace("/*STYLE*/", read("style.css"))
+        .replace("/*PAIR*/", read("pair.js"))
         .replace("/*CODE*/", read("atlas.js"))
         .replace("__DATA__", json.dumps(data, separators=(",", ":")))
     )
