@@ -12,6 +12,14 @@ The benchmark uses public geometry and geometric probes. It contains no patient 
 
 ![Bilateral atlas with eight segmented surfaces, three linked cross-sections and point-transfer errors](docs/preview.png)
 
+## Research record
+
+| Question | Evidence | Status |
+|---|---|---|
+| Can the midpoint hide two large placement errors? | [Six viewer trials, raw clicks and analysis](research/pilot/) | AI-operated pilot on one tibia |
+| Does sampling affect the 4 mm rule? | [Sampling study and STL check](research/density/) | 160 simulated leg records |
+| How should we measure accuracy and time? | [Proposed study design](research/next-study.md) | Planned, no results yet |
+
 ## Review a point with no visible tip
 
 Some annotation tasks define a point halfway between two bony prominences. The midpoint can lie inside the bone. To find it in a second pose, identify both anchors again on that bone, check them from several angles and take their 3D average. This optional exercise uses geometric examples. The sections show mesh intersections without CT intensities.
@@ -108,6 +116,8 @@ python atlas_view.py
 On Windows PowerShell, activate with `.\.venv\Scripts\Activate.ps1`. For a quick separate run, use `python study.py --jobs 2 --seeds 1 --out smoke`. The full commands overwrite generated results. The [rigid study](RIGID.md) uses a separate OpenSim dataset and 3,600 fits.
 
 ## Transfer points from segmented geometry
+
+**Sampling matters.** The STL loader uses 2,000 samples per bone. In the [offset simulation at this density](research/density/), Refit never triggered. Check transfers against independent landmarks.
 
 [transfer.py](transfer.py) accepts one leg at a time. Use four labelled surfaces in both source and target folders, named femur, tibia, fibula and patella. Each surface must be a triangle STL or headerless XYZ CSV in millimeters. The points directory holds one or more matching bone CSVs in the source frame, one XYZ point per row. Preserve orientation, handedness and units. Do not mix sides. Use a fresh output directory.
 

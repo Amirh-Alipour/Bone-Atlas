@@ -2,6 +2,10 @@
 
 The study uses commit snapshots. As of 28 December 2026, the repository has no tagged release. Dates refer to Git commits in UTC.
 
+## Pair review and follow-up experiments
+
+[Pair Review](https://github.com/Amirh-Alipour/Bone-Atlas/pull/5) added independent anchor placement and midpoint inspection. The [pilot](research/pilot/) reports the median across 12 individual clicks (12.66 mm) separately from the median across six midpoints (9.20 mm). The [sampling audit](research/density/) checks the existing Refit rule. The [next study](research/next-study.md) proposes timing and balanced order. The original solver and benchmark tables are unchanged.
+
 ## 29 December 2026 · Inspecting each leg
 
 [PR #2](https://github.com/Amirh-Alipour/Bone-Atlas/pull/2) added a [CSV report](inspect_refit.py) for the two median surface distances on each leg. The solver and the report share the same strict 4 mm rule. In the offset case, seed 46 triggers a separate fit on the left only, and seed 51 triggers it on both sides. The published benchmark tables are unchanged.
