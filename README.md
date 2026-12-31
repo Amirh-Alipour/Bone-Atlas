@@ -2,21 +2,34 @@
 
 **How accurately can a point marked on a bone be transferred when the knee bends?**
 
-## Research at the University of Tehran
+Bone Atlas measures point transfer on labelled 3D bone surfaces under simulated knee motion. Five methods estimate the return pose. The solver never sees the 80 test points or their destinations.
 
-Since March 2025, I have worked as an undergraduate research assistant in the AI Laboratory at the University of Tehran’s Faculty of Mechanical Engineering, under the supervision of Dr. Kashani and a PhD student in the lab.
+**Try [Pair review](#review-a-point-with-no-visible-tip)** in the [offline viewer](docs/index.html). In one trial, two points on the same bone kept their exact separation while their midpoint missed its target by **16.33 mm**.
 
-I built a dataset from CT scans of both legs of 200 patients. Using Mimics Research and 3-matic Research, I segmented and reconstructed the femur, tibia, fibula and patella in 3D. I annotated 80 anatomical landmarks per patient and manually matched each landmark between the standing and supine scans. These paired annotations support an ongoing deep learning study on detecting genu varum and genu valgum.
-
-## What Bone Atlas tests
-
-Manually matching the same point across two scans led me to ask how accurately a registration algorithm could transfer it. Bone Atlas explores that question separately using public 3D bone surfaces and simulated knee motion. Its 80 test points are geometric samples. The benchmark uses no patient scans or lab annotations and does not evaluate detection of genu varum or genu valgum.
-
-The simulation gives each probe a known destination. Five registration methods see the labelled bone surfaces, while the probes stay out of the fit. This makes it possible to measure the transfer error for each point.
+The benchmark uses public geometry and geometric probes. It contains no patient scans or lab annotations and does not evaluate diagnosis or automatic landmark detection.
 
 [Contributions](#project-background-and-contributions) · [Study design](docs/joint.md) · [Trial data](results/joint_trials.csv) · [Research presentation (PDF)](docs/Bone-Atlas.pdf) · [Offline viewer](docs/index.html) · [Single-bone study](RIGID.md) · [Project history](CHANGELOG.md)
 
 ![Bilateral atlas with eight segmented surfaces, three linked cross-sections and point-transfer errors](docs/preview.png)
+
+## Review a point with no visible tip
+
+Some annotation tasks define a point halfway between two bony prominences. The midpoint can lie inside the bone. To find it in a second pose, identify both anchors again on that bone, check them from several angles and take their 3D average. This optional exercise uses geometric examples. The sections show mesh intersections without CT intensities.
+
+1. Download [the standalone HTML](https://raw.githubusercontent.com/Amirh-Alipour/Bone-Atlas/main/docs/index.html) and open it locally. Select **30° · offset**, seed **46**, then **Pair review**.
+2. Choose **R Fibula**, A **05** and B **06**. Inspect A, B and M in the moved pose. Rotate the model or hide other layers to see the surface.
+3. Click **Mark on reference**. Pick A and B in order on the same bone. Switch back to **Moved pose** to check the original marks. Use **Undo** to revise a pick.
+4. Inspect the three sections and optionally rate how sure you are. Click **Reveal errors**, compare methods and **Save review CSV** before exiting. Your marks stay outside the fit and the 80-point score.
+
+The table separates fit error and manual error against the simulated target from the gap between the two estimates. Equal and opposite marking errors can cancel at M. Identical shifts move M by the full shift. A rating records the reviewer's judgement. The viewer provides no calibrated probability of correctness.
+
+| Right fibula 05–06, extra 4° | Change in fitted separation | Midpoint error |
+|---|---:|---:|
+| Seed 46 · Refit | 0.000 mm | 16.329 mm |
+| Seed 51 · Axis | 0.000 mm | 14.087 mm |
+| Seed 51 · Refit | 0.000 mm | 0.849 mm |
+
+Every rigid transform preserves separation and maps the midpoint to the average of the transformed endpoints. Checking only that separation will miss a shared slip. Re-identifying the anchors in the target pose gives an independent check. The table uses exact simulated targets, so the values do not depend on your clicks. Reproduce them with `python -m pytest -q -s tests/test_pairs.py -k midpoint_despite`.
 
 ## Follow one point near the ankle
 
@@ -78,12 +91,6 @@ Run `python -m pytest -q tests/test_joint.py -k refit_gate` to check the branch 
 
 Run `python inspect_refit.py offset30 46 51` to print the median surface distances for both legs as CSV. The last column indicates whether either bone crossed the strict 4 mm cutoff, before rounding. These distances drive the decision. Measuring transfer error separately requires the known probe locations in the simulation. The command writes to standard output and leaves the study files untouched.
 
-## Could a suggested point save time?
-
-The current viewer lets a user inspect a transfer. A possible next step is to centre the 3D view and all three sections on a suggested position, then let the annotator accept it, adjust it or flag it for a second look. Keeping the original suggestion alongside the final position would make corrections traceable.
-
-A plausible suggestion in the wrong place could be easy to overlook. To test the idea, compare marking from scratch with reviewing a suggestion. Record the full time through final verification and the distance from an independently checked reference. The current simulation measures transfer error only. Whether this workflow saves time or improves manual accuracy remains open.
-
 ## Reproduce the joint study
 
 Use Python 3.12. Dependencies are pinned. The eight converted surfaces are included.
@@ -110,6 +117,12 @@ python transfer.py local/source local/target local/points local/output --method 
 
 Outputs include per-bone 4×4 source-to-target matrices and transferred coordinates in input order. The workbench export is a separate, labelled audit table. The CLI has no direct MCS or DICOM reader. Keep private geometry and outputs outside any shared repository. Before interpreting errors, check orientation and compare with independent reference annotations.
 
+### Review a pair from independent target marks
+
+Add `--review-pairs local/pairs.csv` to the transfer command. Use a header of `bone,a,b,ax,ay,az,bx,by,bz`. Each row identifies two distinct source points by their 1-based row numbers in one bone's CSV and supplies their separately marked XYZ coordinates in the target frame (mm). The viewer exports a separate audit format.
+
+`pair_review.csv` preserves the independent marks and transferred estimates, both midpoints, the three Euclidean gaps and the change in separation (marked minus predicted). These gaps measure disagreement. Neither input is assumed correct. The optional review runs after registration.
+
 ## Project map
 
 | Path | Purpose |
@@ -122,6 +135,12 @@ Outputs include per-bone 4×4 source-to-target matrices and transferred coordina
 | [registration.py](registration.py) | Rigid SVD solver and robust ICP variants |
 | [tests](tests) | Numerical, data integrity and CLI checks |
 | [docs/explorer.html](docs/explorer.html) | Offline viewer for the earlier rigid experiments |
+
+## Research at the University of Tehran
+
+Since March 2025, I have worked as an undergraduate research assistant in the AI Laboratory at the University of Tehran’s Faculty of Mechanical Engineering, under the supervision of Dr. Kashani and a PhD student in the lab.
+
+I built a dataset from CT scans of both legs of 200 patients. Using Mimics Research and 3-matic Research, I segmented and reconstructed the femur, tibia, fibula and patella in 3D. I annotated 80 anatomical landmarks per patient and manually matched each landmark between the standing and supine scans. These paired annotations support an ongoing deep learning study on detecting genu varum and genu valgum.
 
 ## Project background and contributions
 

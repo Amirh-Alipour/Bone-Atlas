@@ -66,3 +66,24 @@ def test_target_review_cannot_change_fit(tmp_path):
         (row,) = csv.DictReader(f)
     assert float(row["midpoint_gap_mm"]) > 10
     assert abs(float(row["span_change_mm"])) < 1e-8
+
+
+@pytest.mark.parametrize(
+    "seed, method, expected",
+    [(46, "Refit", 16.329), (51, "Axis", 14.087), (51, "Refit", 0.849)],
+)
+def test_midpoint_despite_preserved_span(seed, method, expected):
+    """The same pair has exact separation even when both ends drift together."""
+    from articulated import solve
+
+    x, y, truth = simulate("R", "offset30", seed)
+    target = markers("R", "fibula")[[4, 5]]
+    moved = apply(target, truth["fibula"])
+    pose = solve(x, y, method)["fibula"]
+    predicted = apply(moved, pose)
+    gap, span_change = paired.compare(predicted, target)[-2:]
+    assert span_change == pytest.approx(0, abs=1e-8)
+    assert gap == pytest.approx(expected, abs=0.0005)
+    print(
+        f"seed {seed} {method}: midpoint {gap:.3f} mm, span change {abs(span_change):.3f} mm"
+    )
