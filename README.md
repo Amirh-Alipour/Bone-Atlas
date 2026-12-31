@@ -6,19 +6,19 @@ Bone Atlas measures point transfer on labelled 3D bone surfaces under simulated 
 
 **Try [Pair review](#review-a-point-with-no-visible-tip)** in the [offline viewer](docs/index.html). In one trial, two points on the same bone kept their exact separation while their midpoint missed its target by **16.33 mm**.
 
-The benchmark uses public geometry and geometric probes. It contains no patient scans or lab annotations and does not evaluate diagnosis or automatic landmark detection.
+The question grew out of my work matching 80 anatomical landmarks between standing and supine CT scans at the University of Tehran. The simulation keeps the same point count and uses geometric probes on public meshes. It contains no patient data.
 
-[Contributions](#project-background-and-contributions) · [Study design](docs/joint.md) · [Trial data](results/joint_trials.csv) · [Research presentation (PDF)](docs/Bone-Atlas.pdf) · [Offline viewer](docs/index.html) · [Single-bone study](RIGID.md) · [Project history](CHANGELOG.md)
+[Study design](docs/joint.md) · [Trial data](results/joint_trials.csv) · [Research presentation (PDF)](docs/Bone-Atlas.pdf) · [Offline viewer](docs/index.html) · [Single-bone study](RIGID.md)
 
 ![Bilateral atlas with eight segmented surfaces, three linked cross-sections and point-transfer errors](docs/preview.png)
 
-## Research record
+## Experiments
 
-| Question | Evidence | Status |
+| Question | Study | Finding or next step |
 |---|---|---|
-| Can the midpoint hide two large placement errors? | [Six viewer trials, raw clicks and analysis](research/pilot/) | AI-operated pilot on one tibia |
-| Does sampling affect the 4 mm rule? | [Sampling study and STL check](research/density/) | 160 simulated leg records |
-| How should we measure accuracy and time? | [Proposed study design](research/next-study.md) | Planned, no results yet |
+| Can the midpoint hide two large placement errors? | [Six automated viewer trials on one tibia](research/pilot/) | In trial 3, the anchors missed by 17.03 and 19.57 mm. The midpoint missed by 9.55 mm. |
+| Does sampling affect the 4 mm rule? | [Sampling study and STL check](research/density/) | With extra fibula rotation, the rule triggered on 34 of 40 legs at the original density and 0 of 40 at 2,000 samples per bone. |
+| How should we measure accuracy and time? | [Proposed study design](research/next-study.md) | Use mean anchor error as the primary measure, time each pick and balance which anchor comes first. |
 
 ## Review a point with no visible tip
 
@@ -41,7 +41,7 @@ Every rigid transform preserves separation and maps the midpoint to the average 
 
 ## Follow one point near the ankle
 
-Download the repository and open **docs/index.html** in a browser. The meshes and controls are inside the file. The viewer works offline.
+In the same offline viewer, leave **Pair review** to inspect a single point.
 
 1. Choose **30° · offset**, seed **51**, and **Reference**. In this simulation the fibula rotates an extra 4°.
 2. Select **Axis**, then **Worst**. The viewer selects **L Fibula · 06**. Click **Focus** and look at the gap between the marked point and the orange ring. The axial, coronal and sagittal sections follow the selected point.
@@ -55,8 +55,6 @@ Download the repository and open **docs/index.html** in a browser. The meshes an
 The overall score hides how far this particular mark missed its target. To check the numbers, use **Export CSV** once per method and compare `error_mm` for `L_fibula`, point `06`. The [study presentation](docs/Bone-Atlas.pdf) shows the same point on slide 8.
 
 Use **Moved pose** and **Side** to see how the thigh and shin move. **Place point** adds a probe to a visible surface. New probes persist during the session and stay out of the benchmark.
-
-The sections show intersections with a mesh. The viewer contains no patient scans and runs without Mimics or 3-matic.
 
 ## Findings
 
@@ -146,20 +144,8 @@ Add `--review-pairs local/pairs.csv` to the transfer command. Use a header of `b
 | [tests](tests) | Numerical, data integrity and CLI checks |
 | [docs/explorer.html](docs/explorer.html) | Offline viewer for the earlier rigid experiments |
 
-## Research at the University of Tehran
-
-Since March 2025, I have worked as an undergraduate research assistant in the AI Laboratory at the University of Tehran’s Faculty of Mechanical Engineering, under the supervision of Dr. Kashani and a PhD student in the lab.
-
-I built a dataset from CT scans of both legs of 200 patients. Using Mimics Research and 3-matic Research, I segmented and reconstructed the femur, tibia, fibula and patella in 3D. I annotated 80 anatomical landmarks per patient and manually matched each landmark between the standing and supine scans. These paired annotations support an ongoing deep learning study on detecting genu varum and genu valgum.
-
-## Project background and contributions
-
-I proposed the point-transfer question based on my work reconstructing bones and pairing landmarks across scans. The lab’s 80 landmarks per patient inspired the number of probes in the [simulation protocol](docs/joint.md).
-
-AI helped design the experiments and generated substantial parts of the registration and simulation code, tests, 3D viewer, figures and documentation. The [rigid study](RIGID.md#credits), [refit diagnostics](https://github.com/Amirh-Alipour/Bone-Atlas/pull/2) and [annotation walkthrough](https://github.com/Amirh-Alipour/Bone-Atlas/pull/4) document that work. The [study slides](docs/Bone-Atlas.pdf) summarize the method and credits.
-
-The [initial series of commits](https://github.com/Amirh-Alipour/Bone-Atlas/commits/4ac0ad7013d8eaca246db771bb6d712e17c431d4) groups the solver, experiments and viewer by topic. The timestamps reflect publication in a batch. The simulation has no clinical validation and does not measure annotation time.
-
-## Data credits
+## Credits
 
 BodyParts3D, © The Database Center for Life Science licensed under [CC Attribution-Share Alike 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/). Geometry via [Kevin Mattheus Moerman's conversion](https://github.com/Kevin-Mattheus-Moerman/BodyParts3D). Converted data and adapted atlas displays retain the same terms. See [provenance](atlas/NOTICE.md).
+
+AI tools assisted with experimental design and generated substantial portions of the code, tests, figures and documentation.

@@ -6,7 +6,7 @@ In trial 3, both anchors missed their targets by more than 17 mm. The midpoint m
 
 ## What was measured
 
-OpenAI Codex operated the [offline viewer at 28f396c](https://github.com/Amirh-Alipour/Bone-Atlas/tree/28f396c5f202aae0e7269e487f61ccf522bdb6bb) through screenshots and mouse clicks. The session used a single simulated left tibia, 30° flexion, seed 54 and Refit. These measurements describe an AI operator interacting with a viewer. No human results, patient records or clinical landmarks enter the analysis.
+An automated agent used screenshots to select points in the [offline viewer at 28f396c](https://github.com/Amirh-Alipour/Bone-Atlas/tree/28f396c5f202aae0e7269e487f61ccf522bdb6bb). The session used a single simulated left tibia, 30° flexion, seed 54 and Refit. No human participants took part.
 
 The operator inspected two geometric probes in the moved pose and then marked A followed by B in the reference pose. Pair Review hid answers during placement. The operator rated the pair before revealing the scores and retained the first accepted clicks. Feedback appeared between trials. The viewer can show all targets outside the review mode, so this was only partially masked. Timing was unavailable.
 

@@ -1,4 +1,4 @@
-"""Codex audit. One noiseless simulated case exported to binary STL, then actually run transfer.py."""
+"""Run transfer.py on a noiseless simulated case exported to binary STL."""
 
 import tempfile
 from pathlib import Path

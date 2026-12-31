@@ -2,7 +2,7 @@
 
 The joint benchmark samples 1,400 femur, 1,050 tibia, 650 fibula and 450 patella points per side in each pose. The [STL loader](../../transfer.py) uses 2,000 per bone. Both use the same [decision rule](../../articulated.py). Either shank bone must have a median nearest-neighbor distance strictly above 4 mm for independent refinement.
 
-Codex repeated two scenarios with both sampling schemes on the public atlas. In the offset scenario, the rule triggered on 34 of 40 simulated legs with the study counts and **zero of 40** at the higher density.
+Each sampling scheme was tested on the same two scenarios and 20 seeds. In the offset scenario, the rule triggered on 34 of 40 simulated legs with the study counts and **zero of 40** at the higher density.
 
 | 30° bend | Points | Legs triggering | Axis | Refit | Always refine |
 |---|---|---:|---:|---:|---:|

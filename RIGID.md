@@ -2,7 +2,7 @@
 
 **How much does an alignment error move a point that was never used to fit the transformation?**
 
-Manually matching anatomical landmarks between standing and supine CT scans at the [University of Tehran](README.md#research-at-the-university-of-tehran) motivated this separate experiment on public bone models. If the same rigid bone is observed from two poses, how well can the recovered transformation transfer unseen points when a surface is missing or contaminated?
+Manually matching anatomical landmarks between standing and supine CT scans at the University of Tehran motivated this separate experiment on public bone models. If the same rigid bone is observed from two poses, how well can the recovered transformation transfer unseen points when a surface is missing or contaminated?
 
 ![Four projected views of tibia registration showing an initial pose, two baselines and the final method](results/alignment.png)
 
@@ -90,4 +90,4 @@ These are synthetic transformations of three generic geometries. One mesh per bo
 
 ### Credits
 
-Geometry from [OpenSim models](https://github.com/opensim-org/opensim-models). The project uses NumPy, SciPy and Matplotlib. AI helped design the experiments and generated substantial parts of the implementation, tests and documentation. See [project background and contributions](README.md#project-background-and-contributions) for the annotation workflow behind the study. No claim of a new ICP algorithm is made.
+Geometry from [OpenSim models](https://github.com/opensim-org/opensim-models). The project uses NumPy, SciPy and Matplotlib.

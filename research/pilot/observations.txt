@@ -1,4 +1,4 @@
-Operator: OpenAI Codex, not a human participant. UI clicks on visible screenshots in Chrome. The protocol was saved locally before trial 1. No external preregistration. The initial UI displays the reference model outside Pair review. Target data were not read from the exports before the six trials were complete. The UI showed scores after each trial. Learning is possible.
+Browser: Chrome. The protocol was saved locally before trial 1. No external preregistration. The initial UI displays the reference model outside Pair review. Target data were not read from the exports before the six trials were complete. The UI showed scores after each trial. Learning is possible.
 The other seven layers were hidden. Moved poses were inspected from front and side. The reference views differed by pair. Approximate screenshot click positions below are for tracing the session, not instructions to replay coordinates.
 T1 01-02   Top oblique, ridge and rim. A (277,429) B (246,418). Clear.
 T2 07-08   Side, height along shaft difficult. A (272,448) B (288,491). Needs another review.
